@@ -73,6 +73,7 @@ public final class Extensions {
         add(SkipSongPart::new);
         add(PlayNext::new);
         add(QueueTime::new);
+        add(AdBlockee::new);
 
         try {
             TrashBin.register();

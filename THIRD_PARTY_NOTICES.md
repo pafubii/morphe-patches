@@ -138,6 +138,17 @@ hides podcasts on Home and in Search, and audiobooks unless that option is
 turned off. It is reimplemented in Java for Spotify's Android screens, and no
 code is copied.
 
+AdBlockee follows the behavior of the desktop extension
+[`adblockee.js`](https://github.com/LennonAmos/AdBlockee-Spicetify/blob/99398230b63388480cc01a46441e971f9a0f2d37/adblockee.js)
+in LennonAmos/AdBlockee-Spicetify (MIT, by LennonAmos), at
+`99398230b63388480cc01a46441e971f9a0f2d37`. Only its behavior is followed, as
+far as Spotify's Android app lets an extension reach: the ad scheduler's gate,
+AdBlockee's ten music ad slots and their endpoint, and skipping an ad that
+still reaches the player. The page-level parts of the desktop extension have
+no Android counterpart in it; brand ads, player ad cards and the Premium tab
+stay with this repository's patches for them. It is reimplemented in Java, and
+no code is copied.
+
 The five auto-skip extensions follow the behavior of these desktop extensions,
 reimplemented in Java for Spotify's Android player, and no code is copied. The
 lists two of them use are downloaded at runtime and not bundled.
