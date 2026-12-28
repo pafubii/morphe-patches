@@ -13,6 +13,7 @@ import android.widget.LinearLayout;
 import android.widget.Switch;
 import java.io.IOException;
 import java.lang.reflect.Field;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -49,6 +50,8 @@ public class AdBlockeeTest {
     private final Context context = RuntimeEnvironment.getApplication();
     private final Ads ads = new Ads();
     private final Router router = new Router(ads);
+    /** Probe listeners added by {@link #listen()}, removed again in {@link #tearDown()}: a listener left behind keeps the state stream open for every later test in this JVM. */
+    private final List<PlayerBridge.StateListener> probes = new ArrayList<>();
 
     @Before
     public void setUp() throws Exception {
@@ -67,6 +70,8 @@ public class AdBlockeeTest {
     public void tearDown() throws Exception {
         Extensions.setOn(context, AdBlockee.ID, false);
         assertTrue("turning AdBlockee off didn't finish its restore", await(AdBlockeeTest::idle));
+        for (PlayerBridge.StateListener probe : probes) PlayerBridge.removeStateListener(probe);
+        probes.clear();
     }
 
     // ---- The Marketplace key ----
@@ -347,7 +352,9 @@ public class AdBlockeeTest {
     /** Adds a probe listener, whose state stream the test then pushes states into. */
     private BlockingQueue<Esperanto.PlayerState> listen() {
         BlockingQueue<Esperanto.PlayerState> heard = new LinkedBlockingQueue<>();
-        PlayerBridge.addStateListener(heard::add);
+        PlayerBridge.StateListener probe = heard::add;
+        probes.add(probe);
+        PlayerBridge.addStateListener(probe);
         return heard;
     }
 
