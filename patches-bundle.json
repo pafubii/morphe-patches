@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-24T04:24:10",
-  "description": "## [1.5.5](https://github.com/truongvantuan/spicetify-morphe-patches/compare/v1.5.4...v1.5.5) (2026-12-24)\n\n### 🐛 Bug Fixes\n\n* cast filtered video-ad format for Android verifier ([cf4530a](https://github.com/truongvantuan/spicetify-morphe-patches/commit/cf4530abd79c350eb2bdbfdd9ec21e4012fd4613))",
-  "download_url": "https://github.com/truongvantuan/spicetify-morphe-patches/releases/download/v1.5.5/patches-1.5.5.mpp",
+  "created_at": "2026-12-29T00:00:00",
+  "description": "Spicetify Android patches with AdBlockee ported for Android (test build from pafubii/morphe-patches, branch adblockee). Targets Spotify 9.2.10.3040 ARM64 (based on truongvantuan/spicetify-morphe-patches v1.5.5). AdBlockee is off by default: turn it on in Spicetify settings > Extensions.",
+  "download_url": "https://github.com/pafubii/morphe-patches/releases/download/adblockee-1.1/patches-1.5.5.mpp",
   "signature_download_url": "",
-  "version": "1.5.5"
+  "version": "1.5.5-adblockee.1"
 }
